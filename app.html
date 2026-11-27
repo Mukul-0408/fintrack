@@ -3,13 +3,14 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>FinTrack</title>
+<meta name="robots" content="noindex">
 <link rel="icon" type="image/svg+xml" href="img/logo.svg">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 <div class="layout">
 <aside class="side">
-     <div class="logo"><img src="img/logo.svg" width="36" height="36" alt=""><div>Fin<span>Track</span></div></div>
+  <div class="logo"><img src="img/logo.svg" width="36" height="36" alt=""><div>Fin<span>Track</span></div></div>
   <nav>
     <a data-v="dash" class="on">🏠 Dashboard</a>
     <a data-v="txns">🧾 Transactions</a>
@@ -59,7 +60,7 @@
 
 <!-- TRANSACTIONS -->
 <section id="txns" class="hidden">
-  <h1>All Transactions 🧾</h1><p class="sub">Filter, edit/delete, or download your CSV.</p>
+  <h1>All Transactions 🧾</h1><p class="sub">Filter karo, edit/delete karo ya CSV download karo.</p>
   <div class="panel">
     <div class="filters">
       <select id="fMonth"></select>
@@ -75,7 +76,7 @@
 
 <!-- BUDGETS -->
 <section id="budgets" class="hidden">
-  <h1>Budgets 🥧</h1><p class="sub">Set category-wise monthly limits (based on the month selected in the progress dashboard).</p>
+  <h1>Budgets 🥧</h1><p class="sub">Category-wise monthly limit set karo (progress dashboard ke selected month ke hisaab se).</p>
   <div class="panel">
     <form id="bForm" class="filters">
       <select id="bCat"></select><input type="number" id="bLimit" placeholder="Limit ₹" min="1" required>
@@ -87,7 +88,7 @@
 
 <!-- SETTINGS -->
 <section id="settings" class="hidden">
-  <h1>Settings ⚙️</h1><p class="sub">Manage your profile and budget.</p>
+  <h1>Settings ⚙️</h1><p class="sub">Apna profile aur budget manage karo.</p>
   <div class="grid">
     <div class="panel"><h3>Profile</h3>
       <form id="pForm"><label>Name</label><input id="sn" required>
