@@ -15,7 +15,7 @@
 <body>
 <div class="auth"><div class="card">
      <h1 class="brand"><img src="img/logo.svg" width="40" height="40" alt=""><span>Fin<span style="color:#22c55e">Track</span></span></h1>
-  <p class="sub" id="mode">Login karo apne account me</p>
+  <p class="sub" id="mode">Login to your account</p>
   <div id="msg" class="msg"></div>
   <form id="form">
     <div id="nameBox" class="hidden"><label>Name</label><input id="name" placeholder="Tumhara naam"></div>
@@ -23,7 +23,7 @@
     <label>Password (min 6 characters)</label><input type="password" id="pass" minlength="6" required>
     <button class="btn" id="btn">Login</button>
   </form>
-  <a class="link" id="switch">Naya account banao</a>
+  <a class="link" id="switch">New user? Register</a>
 </div></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/supabase.js"></script>
@@ -38,9 +38,9 @@ $("switch").onclick = () => {
   signup = !signup;
   $("nameBox").classList.toggle("hidden", !signup);
   $("name").required = signup;
-  $("btn").textContent = signup ? "Create Account" : "Login";
-  $("mode").textContent = signup ? "Naya account banao" : "Login karo apne account me";
-  $("switch").textContent = signup ? "Pehle se account hai? Login karo" : "Naya account banao";
+  $("btn").textContent = signup ? "Register" : "Login";
+  $("mode").textContent = signup ? "Register a new account" : "Login to your account";
+  $("switch").textContent = signup ? "Already have an account? Login" : "New user? Register";
   msg("");
 };
 
@@ -57,7 +57,7 @@ $("form").onsubmit = async e => {
   $("btn").disabled = false;
   if (res.error) return msg(res.error.message, "err");
   if (res.data.session) location.href = "app.html";
-  else msg("Account ban gaya! Email confirm karke login karo.", "ok");
+  else msg("Account created! Please confirm your email, then login.", "ok");
 };
 </script>
 </body>
