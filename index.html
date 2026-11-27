@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FinTrack | Login</title>
+<link rel="icon" type="image/svg+xml" href="img/logo.svg">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="auth"><div class="card">
+     <h1 class="brand"><img src="img/logo.svg" width="40" height="40" alt=""><span>Fin<span style="color:#22c55e">Track</span></span></h1>
+  <p class="sub" id="mode">Login karo apne account me</p>
+  <div id="msg" class="msg"></div>
+  <form id="form">
+    <div id="nameBox" class="hidden"><label>Name</label><input id="name" placeholder="Tumhara naam"></div>
+    <label>Email</label><input type="email" id="email" required>
+    <label>Password (min 6 characters)</label><input type="password" id="pass" minlength="6" required>
+    <button class="btn" id="btn">Login</button>
+  </form>
+  <a class="link" id="switch">Naya account banao</a>
+</div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+let signup = false;
+sb.auth.getSession().then(({data}) => { if (data.session) location.href = "app.html"; });
+
+function msg(t, c) { $("msg").textContent = t; $("msg").className = "msg " + (c || ""); }
+
+$("switch").onclick = () => {
+  signup = !signup;
+  $("nameBox").classList.toggle("hidden", !signup);
+  $("name").required = signup;
+  $("btn").textContent = signup ? "Create Account" : "Login";
+  $("mode").textContent = signup ? "Naya account banao" : "Login karo apne account me";
+  $("switch").textContent = signup ? "Pehle se account hai? Login karo" : "Naya account banao";
+  msg("");
+};
+
+$("form").onsubmit = async e => {
+  e.preventDefault();
+  $("btn").disabled = true;
+  const email = $("email").value.trim(), password = $("pass").value;
+  let res;
+  if (signup) {
+    res = await sb.auth.signUp({ email, password, options: { data: { name: $("name").value.trim() } } });
+  } else {
+    res = await sb.auth.signInWithPassword({ email, password });
+  }
+  $("btn").disabled = false;
+  if (res.error) return msg(res.error.message, "err");
+  if (res.data.session) location.href = "app.html";
+  else msg("Account ban gaya! Email confirm karke login karo.", "ok");
+};
+</script>
+</body>
+</html>

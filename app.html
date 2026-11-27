@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FinTrack</title>
+<link rel="icon" type="image/svg+xml" href="img/logo.svg">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="layout">
+<aside class="side">
+     <div class="logo"><img src="img/logo.svg" width="36" height="36" alt=""><div>Fin<span>Track</span></div></div>
+  <nav>
+    <a data-v="dash" class="on">🏠 Dashboard</a>
+    <a data-v="txns">🧾 Transactions</a>
+    <a data-v="budgets">🥧 Budgets</a>
+    <a data-v="settings">⚙️ Settings</a>
+  </nav>
+  <div class="me"><b id="sName"></b><span id="sMail"></span></div>
+  <button class="out" id="logout">⏻ Logout</button>
+</aside>
+
+<main class="main">
+
+<!-- DASHBOARD -->
+<section id="dash">
+  <h1>Welcome Back, <span id="uName"></span>! 👋</h1>
+  <p class="sub">Track your expenses, manage your budget and achieve your financial goals.</p>
+  <select id="month" style="max-width:220px"></select>
+  <div class="cards">
+    <div class="c g"><small>Total Balance</small><h2 id="bal"></h2></div>
+    <div class="c b"><small>Total Income</small><h2 id="inc"></h2></div>
+    <div class="c r"><small>Total Expenses</small><h2 id="exp"></h2></div>
+    <div class="c p"><small>Monthly Budget</small><h2 id="bud"></h2>
+      <div class="bar"><div class="fill" id="budFill"></div></div><small id="budPct"></small></div>
+  </div>
+  <div class="grid">
+    <div class="panel"><h3>Expenses by Category</h3>
+      <div class="donut">
+        <div class="dbox"><canvas id="donut"></canvas><div class="dc"><b id="dTot"></b><small>Total</small></div></div>
+        <ul class="legend" id="legend"></ul>
+      </div></div>
+    <div class="panel"><h3 id="formTitle">Add New Transaction</h3>
+      <form id="form">
+        <div class="tog"><button type="button" id="tExp" class="on">⬇ Expense</button><button type="button" id="tInc">⬆ Income</button></div>
+        <div class="row"><div><label>Amount</label><input type="number" id="amt" min="1" step="0.01" required></div>
+          <div><label>Category</label><select id="cat"></select></div></div>
+        <div class="row"><div><label>Description</label><input id="desc" placeholder="e.g. Lunch"></div>
+          <div><label>Date</label><input type="date" id="date" required></div></div>
+        <button class="btn" id="saveBtn">Add Transaction</button>
+        <button type="button" class="btn gray hidden" id="cancelEdit">Cancel Edit</button>
+      </form></div>
+  </div>
+  <div class="grid2">
+    <div class="panel"><h3>Recent Transactions</h3><div class="wrap"><table><tbody id="recent"></tbody></table></div></div>
+    <div class="panel"><h3>Monthly Spending Trend</h3><canvas id="trend" height="170"></canvas></div>
+  </div>
+</section>
+
+<!-- TRANSACTIONS -->
+<section id="txns" class="hidden">
+  <h1>All Transactions 🧾</h1><p class="sub">Filter, edit/delete, or download your CSV.</p>
+  <div class="panel">
+    <div class="filters">
+      <select id="fMonth"></select>
+      <select id="fType"><option value="">All Types</option><option value="expense">Expense</option><option value="income">Income</option></select>
+      <input id="fSearch" placeholder="🔍 Search description">
+      <button class="btn gray sm" id="csv">⬇ CSV</button>
+    </div>
+    <div class="wrap"><table><thead><tr><th>Date</th><th>Description</th><th>Category</th><th>Amount</th><th>Action</th></tr></thead>
+      <tbody id="all"></tbody></table></div>
+    <p class="muted" id="count"></p>
+  </div>
+</section>
+
+<!-- BUDGETS -->
+<section id="budgets" class="hidden">
+  <h1>Budgets 🥧</h1><p class="sub">Set category-wise monthly limits (based on the month selected in the progress dashboard).</p>
+  <div class="panel">
+    <form id="bForm" class="filters">
+      <select id="bCat"></select><input type="number" id="bLimit" placeholder="Limit ₹" min="1" required>
+      <button class="btn sm">Save Budget</button>
+    </form>
+    <div id="bList"></div>
+  </div>
+</section>
+
+<!-- SETTINGS -->
+<section id="settings" class="hidden">
+  <h1>Settings ⚙️</h1><p class="sub">Manage your profile and budget.</p>
+  <div class="grid">
+    <div class="panel"><h3>Profile</h3>
+      <form id="pForm"><label>Name</label><input id="sn" required>
+        <label style="margin-top:12px">Monthly Budget (₹)</label><input type="number" id="sb" min="1" required>
+        <button class="btn">Save</button></form></div>
+    <div class="panel"><h3>Change Password</h3>
+      <form id="pwForm"><label>New Password (min 6)</label><input type="password" id="np" minlength="6" required>
+        <button class="btn">Update Password</button></form></div>
+  </div>
+</section>
+
+</main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1"></script>
+<script src="js/supabase.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
