@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reset Password | FinTrack</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="img/logo.svg">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="auth"><div class="card">
+  <h1 class="brand"><img src="img/logo.svg" width="40" height="40" alt=""><span>Fin<span style="color:#22c55e">Track</span></span></h1>
+  <p class="sub">Set a new password</p>
+  <div id="msg" class="msg">Checking your reset link...</div>
+  <form id="form" class="hidden">
+    <label>New Password (min 6 characters)</label>
+    <input type="password" id="p1" minlength="6" required>
+    <label>Confirm Password</label>
+    <input type="password" id="p2" minlength="6" required>
+    <button class="btn" id="btn">Update Password</button>
+  </form>
+  <a class="link" href="index.html">Back to Login</a>
+</div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+let ready = false;
+function msg(t, c) { $("msg").textContent = t; $("msg").className = "msg " + (c || ""); }
+
+sb.auth.onAuthStateChange(event => {
+  if (event === "PASSWORD_RECOVERY") {
+    ready = true;
+    $("form").classList.remove("hidden");
+    msg("Enter your new password.");
+  }
+});
+
+setTimeout(() => {
+  if (!ready) msg("This link is invalid or expired. Please request a new one from the login page.", "err");
+}, 3000);
+
+$("form").onsubmit = async e => {
+  e.preventDefault();
+  if ($("p1").value !== $("p2").value) return msg("Passwords do not match.", "err");
+  $("btn").disabled = true;
+  const { error } = await sb.auth.updateUser({ password: $("p1").value });
+  $("btn").disabled = false;
+  if (error) return msg(error.message, "err");
+  msg("Password updated! Redirecting to login...", "ok");
+  await sb.auth.signOut();
+  setTimeout(() => location.href = "index.html", 2000);
+};
+</script>
+</body>
+</html>
