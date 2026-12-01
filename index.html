@@ -38,11 +38,21 @@ function msg(t, c) { $("msg").textContent = t; $("msg").className = "msg " + (c 
 $("switch").onclick = () => {
   signup = !signup;
   $("nameBox").classList.toggle("hidden", !signup);
+  $("forgot").classList.toggle("hidden", signup);
   $("name").required = signup;
   $("btn").textContent = signup ? "Register" : "Login";
   $("mode").textContent = signup ? "Register a new account" : "Login to your account";
   $("switch").textContent = signup ? "Already have an account? Login" : "New user? Register";
   msg("");
+};
+$("forgot").onclick = async () => {
+  const email = $("email").value.trim();
+  if (!email) return msg("Enter your email above first.", "err");
+  const { error } = await sb.auth.resetPasswordForEmail(email, {
+    redirectTo: location.origin + "/reset.html"
+  });
+  if (error) return msg(error.message, "err");
+  msg("Password reset link sent. Please check your email.", "ok");
 };
 
 $("form").onsubmit = async e => {
